@@ -36,29 +36,11 @@
     });
   });
 
-  // --- Client-side validation (UX only; Supabase Auth + server checks come in Phase 2) ---
-  const rules = {
-    required: (v) => v.trim() !== "" || "Champ obligatoire.",
-    email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || "Adresse e-mail invalide.",
-    password: (v) => /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/.test(v) || "8 caractères minimum, avec majuscule, minuscule et chiffre.",
-  };
+  // --- Auth forms (validation + Supabase Auth live in auth.js) ---
   document.querySelectorAll("form[data-auth]").forEach((form) => {
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      let ok = true;
-      form.querySelectorAll("[data-rule]").forEach((el) => {
-        const rule = el.dataset.rule;
-        const r = rule === "match" ? el.value === form.elements.password.value || "Les mots de passe ne correspondent pas."
-          : rule === "checked" ? el.checked || "Vous devez accepter les conditions."
-          : rules[rule](el.value);
-        const out = el.closest("label").querySelector(".err");
-        out.textContent = r === true ? "" : r;
-        el.setAttribute("aria-invalid", r !== true);
-        if (r !== true) ok = false;
-      });
-      form.querySelector(".note").textContent = ok
-        ? "Champs valides. La connexion à Supabase Auth arrive en Phase 2 : aucun compte n’est créé pour l’instant."
-        : "";
+      if (window.VTAuth.validate(form)) window.VTAuth.submit(form);
     });
   });
 })();
