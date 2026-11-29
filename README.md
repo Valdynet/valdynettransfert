@@ -84,6 +84,10 @@ Administration : la page `admin/dashboard.html` est un fichier statique sans don
 
 Limites actuelles : la page admin n’existe pas encore (Phase 4), les transactions sont créées par le backend en Phase 3, et la garde de session des pages client est un confort d’usage : la vraie protection des données est la RLS. Le script Supabase est chargé depuis jsDelivr en version fixe, sans empreinte SRI : l’héberger vous-même est préférable avant la production.
 
+## Configuration Supabase du navigateur (Sign Up / Sign In)
+
+Le JavaScript du site est statique : il ne peut pas lire les variables d’environnement Netlify. Il lit donc deux valeurs **publiques** dans `assets/js/supabase-config.js` : ce fichier contient l’URL du projet et la clé **Publishable** (`sb_publishable_…`) du projet Valdynet ; pour changer de projet, modifier ces deux valeurs puis commiter (Netlify redéploie). Si les marqueurs restent en place, le site essaie `/api/config`, qui lit `SUPABASE_URL` et `SUPABASE_ANON_KEY` dans Netlify (variables à portée *Functions*, redéploiement nécessaire). Une clé secrète (`sb_secret_…`) ou `service_role` est refusée par le code. Les fonctions serveur (création de transaction, paiements, admin) utilisent séparément `SUPABASE_SERVICE_ROLE_KEY` (variable Netlify privée ; peut contenir une clé `sb_secret_…`), jamais dans un fichier du dépôt.
+
 ## Phase 5 : paiements
 
 ### Configuration (en privé, jamais dans le code ni dans une conversation)
