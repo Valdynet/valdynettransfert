@@ -16,4 +16,3 @@ const call = (h, body) => h({ httpMethod: "POST", headers: {}, body: typeof body
 const rpcs = (name) => st.supa.calls.filter((c) => c[0] === "rpc" && c[1] === name);
 const handler = (n) => require("../../netlify/functions/" + n).handler;
 module.exports = { st, fakeSupa, call, rpcs, handler };
-
