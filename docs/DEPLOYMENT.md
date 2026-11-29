@@ -1,5 +1,3 @@
-[DEPLOYMENT.md](https://github.com/user-attachments/files/35535538/DEPLOYMENT.md)
-
 # Guide de déploiement – Valdynet Transfert
 
 Ordre à suivre. Ne jamais coller de secret dans un chat, un fichier du dépôt ou le frontend.
